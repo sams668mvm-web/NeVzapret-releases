@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical"
+    android:padding="32dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Диагностика"
+        android:textColor="@color/text_primary"
+        android:textSize="28sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/check_now"
+            android:layout_width="wrap_content"
+            android:layout_height="56dp"
+            android:background="@drawable/btn_secondary"
+            android:backgroundTint="@null"
+            android:focusable="true"
+            android:minWidth="200dp"
+            android:nextFocusDown="@+id/scroll"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:text="Проверить сейчас"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/save"
+            android:layout_width="wrap_content"
+            android:layout_height="56dp"
+            android:layout_marginStart="16dp"
+            android:background="@drawable/btn_secondary"
+            android:backgroundTint="@null"
+            android:focusable="true"
+            android:minWidth="200dp"
+            android:nextFocusDown="@+id/scroll"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:text="Сохранить отчёт"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/back"
+            android:layout_width="wrap_content"
+            android:layout_height="56dp"
+            android:layout_marginStart="16dp"
+            android:background="@drawable/btn_secondary"
+            android:backgroundTint="@null"
+            android:focusable="true"
+            android:minWidth="140dp"
+            android:nextFocusDown="@+id/scroll"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:text="Назад"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/saved"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:textColor="@color/success"
+        android:textSize="14sp" />
+
+    <!-- Ниже кнопок фокус переходит в область отчёта: стрелки пульта прокручивают текст -->
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:layout_weight="1"
+        android:background="@drawable/panel_card"
+        android:focusable="true"
+        android:nextFocusUp="@+id/check_now"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/report"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:lineSpacingExtra="2dp"
+            android:textColor="@color/text_primary"
+            android:textSize="14sp" />
+    </ScrollView>
+</LinearLayout>
